@@ -1,0 +1,19 @@
+/* Grouped presentation only, using the released Pilot colors. */
+.sidebar-nav[data-grouped]{gap:.48rem}
+.pilot-nav-group{min-width:0}
+.pilot-group-trigger{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:start;gap:.6rem;padding:.65rem .75rem;background:#175a48;color:#fff;border:1px solid #175a48;border-radius:.55rem;font-weight:750}
+.pilot-group-trigger[aria-expanded=true]{background:#143c34;border-color:#143c34}
+.pilot-group-trigger:focus-visible,.pilot-group-subtabs .sidebar-tab:focus-visible{outline:2px solid #143c34;outline-offset:2px}
+.pilot-group-chevron{transition:transform .18s;flex-shrink:0}
+.pilot-group-trigger[aria-expanded=true] .pilot-group-chevron{transform:rotate(180deg)}
+.pilot-group-subtabs{display:grid;gap:.24rem;margin-block:.35rem 0;margin-inline:.55rem 0;padding-inline-start:.45rem;border-inline-start:2px solid #9fbaad}
+.pilot-group-subtabs[hidden]{display:none}
+.pilot-group-subtabs .sidebar-tab{font-size:.83rem;padding:.43rem .55rem;min-height:2rem;max-width:100%;overflow-wrap:anywhere}
+.sidebar-nav[data-grouped] .sidebar-all{margin-block-start:.22rem}
+@media(min-width:821px){.layout:has(.sidebar-nav[data-grouped]):not(.sidebar-collapsed){grid-template-columns:17rem minmax(0,1fr)}}
+@media(max-width:820px){
+ .layout:has(.sidebar-nav[data-grouped]):not(.sidebar-collapsed)>.sidebar-toggle{position:fixed;inset-block-start:.65rem;inset-inline-start:.7rem}
+ .layout:has(.sidebar-nav[data-grouped])>.sidebar{padding-block-start:3.55rem}
+ html[dir=ltr] .layout.sidebar-collapsed:has(.sidebar-nav[data-grouped])>.sidebar{transform:translateX(-110%)}
+}
+@media(prefers-reduced-motion:reduce){.pilot-group-chevron{transition:none}}
